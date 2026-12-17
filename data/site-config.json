@@ -1,0 +1,119 @@
+{
+  "theme": {
+    "primaryColor": "#D90429",
+    "darkColor": "#0F172A",
+    "lightColor": "#FFFFFF",
+    "accentColor": "#EF233C"
+  },
+  "company": {
+    "name": "TESSY GLOBAL",
+    "subtitle": "CLOSING ACADEMY",
+    "tagline": "CONSEIL • MARKETING • STRATÉGIE COMMERCIALE",
+    "heroTitle": "Nous transformons votre potentiel commercial en croissance.",
+    "heroDescription": "Cabinet d'expertise en digitalisation d'entreprises, formation de Closers d'élite, placement de forces de vente et déploiement de solutions numériques haute performance.",
+    "whatsappNumber": "237698234926",
+    "phoneDisplay": "698 23 49 26",
+    "email": "contact.tessyglobal@gmail.com",
+    "address": "Biyem-Assi - Etoug-Ebe, Entrée CNPS, montée du Centre des Handicapés, Yaoundé - Cameroun",
+    "whatsappDefaultMessage": "Bonjour TESSY GLOBAL, je souhaite obtenir plus d'informations sur vos services d'accompagnement et de formation."
+  },
+  "stats": [
+    {
+      "id": "st1",
+      "value": "+100",
+      "label": "Closers & Vendeurs Formés"
+    },
+    {
+      "id": "st2",
+      "label": "Entreprises Digitalisées",
+      "value": "+20"
+    },
+    {
+      "id": "st3",
+      "label": "Taux de Conversion Moyen",
+      "value": "+45%"
+    },
+    {
+      "id": "st4",
+      "label": "Accompagnement Sur-Mesure",
+      "value": "100%"
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-1",
+      "title": "Digitalisation des entreprises (Business)",
+      "shortDesc": "Modernisez vos processus internes, votre présence digitale et vos tunnels d'acquisition pour accélérer votre croissance.",
+      "details": "Audit complet de maturité numérique, mise en place d'outils collaboratifs, automatisation marketing et transformation digitale de bout en bout.",
+      "icon": "TrendingUp",
+      "badge": "Transformation"
+    },
+    {
+      "id": "srv-2",
+      "title": "Formation du personnel Closers (Vendeurs Pro)",
+      "shortDesc": "Transformez vos équipes commerciales en closers d'élite maîtrisant la psychologie de vente et la négociation haute valeur.",
+      "details": "Programmes intensifs pratiques : qualification de prospects, traitement des objections, scripts de closing et suivi des KPI commerciaux.",
+      "icon": "Award",
+      "badge": "Closing Academy"
+    },
+    {
+      "id": "srv-3",
+      "title": "Placement des Vendeurs",
+      "shortDesc": "Recrutez des commerciaux qualifiés, formés et immédiatement opérationnels pour booster votre chiffre d'affaires.",
+      "details": "Sélection rigoureuse parmi nos meilleurs profils certifiés par la Closing Academy et intégration rapide dans votre force de vente.",
+      "icon": "Users",
+      "badge": "Recrutement Pro"
+    },
+    {
+      "id": "srv-4",
+      "title": "Création et suivi de boutiques en ligne",
+      "shortDesc": "Conception de plateformes e-commerce performantes orientées conversion et gestion opérationnelle continue.",
+      "details": "Architecture UX/UI optimisée mobile, intégration des moyens de paiement locaux et internationaux, optimisation du taux de panier et suivi analytique.",
+      "icon": "ShoppingBag",
+      "badge": "E-Commerce"
+    },
+    {
+      "id": "srv-5",
+      "title": "Formations Digitales, IA & Monétisation",
+      "shortDesc": "Maîtrisez les leviers numériques modernes : création de contenus, produits digitaux, Intelligence Artificielle et monétisation.",
+      "details": "Ateliers pratiques sur la création de contenus viraux, conception de produits digitaux rentables, maîtrise des outils IA pour entreprise/business et monétisation TikTok, Facebook, YouTube.",
+      "icon": "GraduationCap",
+      "badge": "Académie Digitale"
+    },
+    {
+      "id": "srv-6",
+      "title": "Vente des solutions informatiques",
+      "shortDesc": "Équipements, logiciels métiers et infrastructures technologiques adaptés aux exigences des entreprises modernes.",
+      "details": "Conseil, fourniture, installation et maintenance de solutions logicielles et matérielles fiables pour garantir la continuité de vos opérations.",
+      "icon": "Monitor",
+      "badge": "IT & Solutions"
+    }
+  ],
+  "news": [
+    {
+      "id": "news-1",
+      "title": "Nouvelle cohorte : Closing Academy — Session Intensive Yaoundé & En Ligne",
+      "date": "2026-11-25",
+      "category": "Formation",
+      "summary": "Les inscriptions pour la prochaine promotion de Closers professionnels sont ouvertes. Apprenez les techniques de vente moderne et intégrez notre réseau d'entreprises partenaires.",
+      "featured": true
+    },
+    {
+      "id": "news-2",
+      "title": "Atelier Pratique : Maîtriser l'IA et la Monétisation TikTok, Facebook & YouTube",
+      "date": "2026-11-18",
+      "category": "Digital & IA",
+      "summary": "Découvrez comment automatiser votre création de contenu avec l'Intelligence Artificielle et générer des revenus récurrents sur les réseaux sociaux.",
+      "featured": false
+    },
+    {
+      "id": "news-3",
+      "title": "Programme Entreprises : Digitalisez votre force de vente avant le prochain trimestre",
+      "date": "2026-11-10",
+      "category": "Conseil Business",
+      "summary": "TESSY GLOBAL accompagne les PME camerounaises dans le déploiement de leurs boutiques en ligne et le placement de vendeurs qualifiés.",
+      "featured": false
+    }
+  ],
+  "messages": []
+}

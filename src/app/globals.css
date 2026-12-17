@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #D90429;
+  --color-dark: #0F172A;
+  --color-light: #FFFFFF;
+  --color-accent: #EF233C;
+  --stone: #F3F3F1;
+  --line: #E2E2DE;
+  --line-strong: #B9B9B3;
+  --muted: #565B63;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  background: var(--color-light);
+  color: var(--color-dark);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+
+.display { font-family: var(--font-display), Georgia, serif; font-optical-sizing: auto; letter-spacing: -0.015em; }
+
+/* Champs de formulaire : simple ligne, plus légers qu'une boîte */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0.7rem 0;
+  font-size: 1rem;
+  color: inherit;
+  border-radius: 0;
+}
+.field::placeholder { color: #8A8F97; }
+.field:focus { border-bottom-color: var(--color-primary); outline: none; box-shadow: 0 1px 0 0 var(--color-primary); }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(45deg); }
+
+/* Unique moment animé : la flèche du logo se trace à l'ouverture */
+@media (prefers-reduced-motion: no-preference) {
+  .arrow-path { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.5s 0.25s cubic-bezier(.2,.7,.2,1) forwards; }
+  .arrow-head { opacity: 0; animation: reveal 0.4s 1.55s forwards; }
+  .arc { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.8s cubic-bezier(.3,.6,.2,1) forwards; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes reveal { to { opacity: 1; } }
