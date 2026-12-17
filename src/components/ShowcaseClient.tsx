@@ -1,72 +1,103 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { SiteData } from "@/lib/storage";
-import { DynamicIcon } from "./IconMapper";
-import { Mail, MapPin, Menu, X, MessageCircle, Plus, ArrowRight } from "lucide-react";
+import { ArrowRight, BarChart3, GraduationCap, Layers, ListChecks, Mail, MapPin, Route } from "lucide-react";
+import Header, { NavItem } from "./site/Header";
+import Hero from "./site/Hero";
+import ImageCard from "./site/ImageCard";
+import StatsSection from "./site/StatsSection";
+import Faq, { FaqItem } from "./site/Faq";
+import Footer from "./site/Footer";
+import { RedUnderline, WhatsAppIcon, formatDate } from "./site/ui";
 
 type PublicData = Omit<SiteData, "messages"> & { messages: [] };
 
-const NAV = [
-  { href: "#services", label: "Spécialités" },
-  { href: "#approche", label: "Notre approche" },
+const NAV: NavItem[] = [
+  { href: "#qui", label: "Qui sommes-nous" },
+  { href: "#services", label: "Services" },
+  { href: "#methode", label: "Méthode" },
+  { href: "#formations", label: "Formations" },
   { href: "#actualites", label: "Actualités" },
+  { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ];
+/** Dans l'en-tête de bureau, « Contact » est déjà porté par le bouton « Demander un devis ». */
+const HEADER_NAV = NAV.filter((n) => n.href !== "#contact" && n.href !== "#actualites");
 
-function formatDate(iso: string) {
-  const d = new Date(iso);
-  return isNaN(d.getTime())
-    ? iso
-    : new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(d);
-}
+/** Images de repli pour un service créé dans /admin sans image. */
+const FALLBACK_IMAGES = [
+  "/images/svc-digitalisation.jpg",
+  "/images/svc-closers.jpg",
+  "/images/svc-placement.jpg",
+  "/images/svc-boutique.jpg",
+  "/images/svc-formations.jpg",
+  "/images/svc-solutions.jpg",
+];
 
-/** La flèche du logo, tracée une fois à l'ouverture de la page. */
-function RisingArrow() {
-  return (
-    // <svg viewBox="0 0 480 480" className="w-full h-auto" role="img" aria-label="Flèche ascendante, symbole de croissance">
-    //   <g fill="none" strokeLinecap="round">
-    //     <path className="arc" pathLength={100} d="M118 330 C60 240 90 110 220 70 C250 62 285 62 310 72" stroke="var(--color-dark)" strokeWidth="3" />
-    //     <path className="arc" pathLength={100} d="M392 190 C405 270 350 350 270 372 C240 380 215 378 195 372" stroke="var(--color-dark)" strokeWidth="3" />
-    //     <path className="arrow-path" pathLength={100} d="M70 372 C170 352 310 270 400 110" stroke="var(--color-primary)" strokeWidth="18" />
-    //   </g>
-    //   <polygon className="arrow-head" points="428,62 438,150 372,118" fill="var(--color-primary)" />
-    // </svg>
-    <svg
-  viewBox="0 0 400 360"
-  className="w-full max-w-[440px] h-auto mx-auto drop-shadow-sm"
-  fill="none"
-  xmlns="http://www.w3.org/2000/svg"
-  aria-label="Emblème TESSY GLOBAL"
->
-  {/* Arc supérieur gauche (noir du thème) */}
-  <path
-    d="M 226 62 A 118 118 0 0 0 98 205"
-    stroke="var(--color-dark)"
-    strokeWidth="4.5"
-    strokeLinecap="round"
-  />
+const PILLARS = [
+  {
+    title: "Conseil",
+    image: "/images/pil-conseil.jpg",
+    description: "Diagnostic de votre organisation commerciale, puis plan d'action concret.",
+  },
+  {
+    title: "Marketing",
+    image: "/images/pil-marketing.jpg",
+    description: "Contenus, publicité et présence sur TikTok, Facebook et YouTube.",
+  },
+  {
+    title: "Stratégie commerciale",
+    image: "/images/pil-strategie.jpg",
+    description: "Méthodes de vente, formation de closers et placement de vendeurs.",
+  },
+];
 
-  {/* Arc inférieur droit (noir du thème) */}
-  <path
-    d="M 155 294 A 118 118 0 0 0 315 162"
-    stroke="var(--color-dark)"
-    strokeWidth="4.5"
-    strokeLinecap="round"
-  />
+const STEPS = [
+  { t: "Diagnostic", d: "Nous analysons votre organisation commerciale, vos outils et vos résultats actuels." },
+  { t: "Stratégie", d: "Nous définissons les actions prioritaires et les indicateurs à suivre." },
+  { t: "Mise en œuvre", d: "Formation, placement, contenus ou boutique : nous déployons le plan." },
+  { t: "Suivi", d: "Nous mesurons, ajustons et accompagnons vos équipes dans la durée." },
+];
 
-  {/* Flèche rouge officielle à corps effilé et pointe triangulaire */}
-  <path
-    d="M 92 252 C 155 242, 232 182, 286 98 L 266 84 L 336 46 L 325 125 L 305 111 C 245 204, 165 268, 98 272 C 88 272, 85 254, 92 252 Z"
-    fill="var(--color-primary)"
-  />
-</svg>
-  );
-}
+const PROGRAMME = [
+  "Création de contenus",
+  "Création de produits digitaux",
+  "Maîtrise des outils IA",
+  "Publicité sur TikTok, Facebook et YouTube",
+  "Formation de closers (vendeurs pro)",
+];
+
+const AUDIENCES = [
+  { t: "Entreprises en croissance", d: "Vous avez une équipe, mais vos ventes ne suivent pas encore le rythme." },
+  { t: "Équipes commerciales", d: "Vous voulez monter en compétence et conclure davantage." },
+  { t: "Entrepreneurs digitaux", d: "Vous lancez ou faites grandir une boutique en ligne." },
+];
+
+const FAQ: FaqItem[] = [
+  {
+    q: "Comment démarrer une collaboration ?",
+    a: "Écrivez-nous sur WhatsApp ou par e-mail. Nous convenons d'un échange pour comprendre vos besoins.",
+  },
+  {
+    q: "Quels types d'entreprises accompagnez-vous ?",
+    a: "Des entreprises, des équipes commerciales et des entrepreneurs qui veulent structurer leurs ventes et leur présence digitale.",
+  },
+  {
+    q: "Quelles formations proposez-vous ?",
+    a: "Création de contenus, création de produits digitaux, maîtrise des outils IA, publicité sur TikTok, Facebook et YouTube, et formation de closers (vendeurs pro).",
+  },
+  {
+    q: "Où êtes-vous installés ?",
+    a: "À Biyem-Assi, Etoug-Ebe, à Yaoundé. Entrée CNPS, montée du Centre des Handicapés.",
+  },
+];
+
+const h2 = "display text-4xl sm:text-5xl font-medium leading-tight";
 
 export default function ShowcaseClient({ initialData }: { initialData: PublicData }) {
   const data = initialData;
-  const [menuOpen, setMenuOpen] = useState(false);
   const [form, setForm] = useState({
     name: "", phone: "", email: "", website: "",
     service: initialData.services[0]?.title || "", message: "",
@@ -78,8 +109,8 @@ export default function ShowcaseClient({ initialData }: { initialData: PublicDat
   const wa = (text?: string) =>
     `https://wa.me/${data.company.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(text || data.company.whatsappDefaultMessage)}`;
 
-  const pickService = (title: string) => {
-    setForm((f) => ({ ...f, service: title }));
+  const goContact = (service?: string) => {
+    if (service) setForm((f) => ({ ...f, service }));
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -104,175 +135,150 @@ export default function ShowcaseClient({ initialData }: { initialData: PublicDat
   const featured = data.news.find((n) => n.featured) || data.news[0];
   const others = data.news.filter((n) => n !== featured);
 
+  const quick = [
+    { href: "#services", big: `${data.services.length} services`, label: "Nos spécialités", icon: <Layers className="w-4 h-4" /> },
+    { href: "#qui", big: `${PILLARS.length} piliers`, label: "Qui sommes-nous", icon: <ListChecks className="w-4 h-4" /> },
+    { href: "#methode", big: `${STEPS.length} étapes`, label: "Notre méthode", icon: <Route className="w-4 h-4" /> },
+    { href: "#chiffres", big: "41,9 %", label: "Le contexte", icon: <BarChart3 className="w-4 h-4" /> },
+    { href: "#formations", big: "Formations", label: "Programme", icon: <GraduationCap className="w-4 h-4" /> },
+    { href: "#contact", big: "WhatsApp", label: "Nous contacter", icon: <WhatsAppIcon className="w-4 h-4" /> },
+  ];
+
   return (
     <div className="min-h-screen flex flex-col bg-brand-light text-brand-dark">
-      <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:px-4 focus:py-2">
+      <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2">
         Aller au contenu
       </a>
 
-      {/* ───────── En-tête ───────── */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-line">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-[4.5rem] flex items-center justify-between">
-          <a href="#" className="flex items-center gap-3" aria-label={`${data.company.name}, accueil`}>
-            <img src="/images/logo.jpeg" alt="" width={44} height={44} className="w-11 h-11 object-contain" />
-            <span className="leading-tight">
-              <span className="display block text-xl font-semibold">{data.company.name}</span>
-              <span className="block text-xs text-muted">{data.company.subtitle.toLowerCase().replace(/^./, (c) => c.toUpperCase())}</span>
-            </span>
-          </a>
-
-          <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-9 text-sm font-medium">
-            {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="text-muted hover:text-brand-dark transition-colors">{n.label}</a>
-            ))}
-          </nav>
-
-          <div className="hidden lg:flex items-center gap-5">
-            <a href={wa()} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold hover:text-brand-primary transition-colors">
-              {data.company.phoneDisplay}
-            </a>
-            <a href="#contact" className="px-5 py-2.5 text-sm font-semibold text-white bg-brand-dark hover:bg-brand-primary transition-colors">
-              Demander un devis
-            </a>
-          </div>
-
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden p-2 -mr-2"
-            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            aria-expanded={menuOpen}
-            aria-controls="menu-mobile"
-          >
-            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {menuOpen && (
-          <nav id="menu-mobile" aria-label="Navigation mobile" className="lg:hidden border-t border-line bg-white px-5 pb-6 pt-2">
-            {NAV.map((n) => (
-              <a key={n.href} href={n.href} onClick={() => setMenuOpen(false)} className="block py-3.5 text-lg display border-b border-line">
-                {n.label}
-              </a>
-            ))}
-            <a href={wa()} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center justify-center gap-2 py-3.5 font-semibold text-white bg-wa">
-              <MessageCircle className="w-5 h-5" /> Écrire sur WhatsApp
-            </a>
-          </nav>
-        )}
-      </header>
+      <Header
+        name={data.company.name}
+        subtitle={data.company.subtitle}
+        nav={NAV}
+        desktopNav={HEADER_NAV}
+        waHref={wa()}
+        phoneDisplay={data.company.phoneDisplay}
+      />
 
       <main id="contenu">
-        {/* ───────── Ouverture ───────── */}
-        <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 lg:pt-24 lg:pb-16">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-            <div className="lg:col-span-7">
-              <h1 className="display text-[2.6rem] sm:text-6xl lg:text-[4.4rem] font-medium leading-[1.04]">
-                {data.company.heroTitle}
-              </h1>
-              <p className="mt-7 text-lg text-muted leading-relaxed max-w-xl">{data.company.heroDescription}</p>
-              <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a href="#services" className="px-7 py-3.5 font-semibold text-white bg-brand-primary hover:bg-brand-dark transition-colors">
-                  Découvrir nos spécialités
-                </a>
-                <a href={wa()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold underline underline-offset-4 decoration-line hover:decoration-brand-primary">
-                  <MessageCircle className="w-4 h-4" /> Écrire sur WhatsApp
-                </a>
-              </div>
-            </div>
-            <div className="lg:col-span-5 max-w-sm mx-auto lg:max-w-none w-full">
-              <RisingArrow />
-            </div>
-          </div>
+        <Hero
+          title={data.company.heroTitle}
+          description={data.company.heroDescription}
+          tagline={data.company.tagline}
+          waHref={wa()}
+          email={data.company.email}
+        />
 
-          <dl className="mt-16 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 border-t border-line">
-            {data.stats.map((s, i) => (
-              <div key={s.id} className={`py-7 pr-6 ${i > 0 ? "lg:pl-8 lg:border-l lg:border-line" : ""} ${i % 2 === 1 ? "pl-6 border-l border-line lg:pl-8" : ""}`}>
-                <dd className="display text-4xl font-medium text-brand-primary">{s.value}</dd>
-                <dt className="mt-1 text-sm text-muted">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        {/* ───────── L'affiche ───────── */}
-        <section className="max-w-6xl mx-auto px-5 sm:px-8 pb-20 lg:pb-28" aria-label="Affiche des spécialités">
-          <figure>
-            <img
-              src="/images/affiche.jpeg"
-              alt="Affiche TESSY GLOBAL : une équipe de professionnels autour d'un ordinateur, la liste des spécialités et le contact WhatsApp 698 23 49 26"
-              width={1280} height={480}
-              className="w-full h-auto border border-line"
-            />
-          </figure>
-        </section>
-
-        {/* ───────── Spécialités ───────── */}
-        <section id="services" className="bg-stone2 py-20 lg:py-28">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
-            <div className="lg:col-span-4">
-              <div className="lg:sticky lg:top-28">
-                <h2 className="display text-4xl sm:text-5xl font-medium leading-tight">Ce que nous faisons pour votre activité</h2>
-                <p className="mt-5 text-muted leading-relaxed">
-                  Structurer, digitaliser et accélérer vos ventes : six prestations, une seule équipe.
-                </p>
-              </div>
-            </div>
-
-            <ul className="lg:col-span-8 border-t border-brand-dark">
-              {data.services.map((s) => (
-                <li key={s.id} className="py-8 border-b border-line">
-                  <div className="flex items-start gap-5">
-                    <span className="mt-1 text-brand-primary shrink-0"><DynamicIcon name={s.icon} className="w-6 h-6" /></span>
-                    <div className="flex-1">
-                      <p className="text-sm text-muted">{s.badge}</p>
-                      <h3 className="display text-2xl font-medium mt-0.5">{s.title}</h3>
-                      <p className="mt-3 text-muted leading-relaxed max-w-prose">{s.shortDesc}</p>
-
-                      <details className="mt-4 group">
-                        <summary className="inline-flex items-center gap-2 text-sm font-semibold">
-                          <Plus className="chev w-4 h-4 transition-transform" /> Voir le détail
-                        </summary>
-                        <p className="mt-3 text-sm text-muted leading-relaxed max-w-prose">{s.details}</p>
-                      </details>
-
-                      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold">
-                        <button onClick={() => pickService(s.title)} className="text-brand-primary underline underline-offset-4">
-                          Demander ce service
-                        </button>
-                        <a
-                          href={wa(`Bonjour TESSY GLOBAL, je suis intéressé(e) par votre service : « ${s.title} ». Pouvez-vous me donner plus de détails ?`)}
-                          target="_blank" rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-wa"
-                        >
-                          <MessageCircle className="w-4 h-4" /> WhatsApp
-                        </a>
-                      </div>
-                    </div>
-                  </div>
+        {/* ───────── Accès rapide ───────── */}
+        <section aria-label="Accès rapide" className="bg-white py-14 lg:py-16">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <h2 className="display text-2xl sm:text-3xl font-medium">
+              <RedUnderline>Allez droit à l&apos;essentiel</RedUnderline>
+            </h2>
+            <ul className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+              {quick.map((q) => (
+                <li key={q.href}>
+                  <a
+                    href={q.href}
+                    className="group h-full flex flex-col justify-between gap-5 bg-stone2 p-4 sm:p-5 transition-all duration-300 hover:bg-brand-dark hover:text-white hover:-translate-y-1"
+                  >
+                    <span className="display text-xl sm:text-2xl font-medium leading-tight">{q.big}</span>
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary group-hover:text-white transition-colors">
+                      {q.icon} {q.label}
+                    </span>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* ───────── Approche (vraie séquence : numérotée) ───────── */}
-        <section id="approche" className="bg-brand-dark text-white py-20 lg:py-28">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-6">
-              <h2 className="display text-4xl sm:text-5xl font-medium leading-tight">
-                Un bon produit ne suffit pas : il faut une équipe qui sait conclure.
+        {/* ───────── Qui sommes-nous ───────── */}
+        <section id="qui" className="bg-stone2 py-20 lg:py-28">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="max-w-3xl">
+              <h2 className={h2}>
+                <RedUnderline>Une équipe qui pense en résultats commerciaux.</RedUnderline>
               </h2>
-              <p className="mt-6 text-lg text-white/70 leading-relaxed max-w-lg">
-                Une infrastructure digitale solide et des vendeurs formés pour convertir chaque occasion. C&apos;est la mission de {data.company.name}.
+              <p className="mt-6 text-lg text-muted leading-relaxed">
+                {data.company.name} est un cabinet de conseil installé à Biyem-Assi, à Yaoundé. Nous aidons les entreprises à mieux vendre :
+                en structurant leur démarche commerciale, en formant leurs équipes et en installant une présence digitale qui rapporte.
               </p>
             </div>
-            <ol className="lg:col-span-6 lg:pt-3">
-              {[
-                { t: "Diagnostic et stratégie", d: "Nous analysons vos leviers de croissance et construisons une feuille de route digitale adaptée à votre marché." },
-                { t: "Exécution et force de vente", d: "Nous déployons votre boutique en ligne, formons vos closers ou plaçons des vendeurs certifiés." },
-              ].map((step, i) => (
-                <li key={step.t} className="flex gap-6 py-7 border-t border-white/20 last:border-b">
-                  <span className="display text-3xl text-brand-accent w-8 shrink-0">{i + 1}</span>
+            <div className="mt-12 grid lg:grid-cols-3 gap-5">
+              {PILLARS.map((p) => (
+                <ImageCard
+                  key={p.title}
+                  image={p.image}
+                  title={p.title}
+                  description={p.description}
+                  requestLabel="Nous contacter"
+                  onRequest={() => goContact()}
+                  waHref={wa(`Bonjour ${data.company.name}, je souhaite en savoir plus sur : « ${p.title} ».`)}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ───────── Chiffres animés + graphiques ───────── */}
+        <StatsSection
+          stats={data.stats}
+          primary={data.theme.primaryColor}
+          dark={data.theme.darkColor}
+          company={data.company.name}
+        />
+
+        {/* ───────── Services ───────── */}
+        <section id="services" className="bg-stone2 py-20 lg:py-28">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="max-w-3xl">
+              <h2 className={h2}>
+                <RedUnderline>Des services pour faire grandir vos ventes.</RedUnderline>
+              </h2>
+              <p className="mt-6 text-lg text-muted leading-relaxed">Chaque prestation peut être prise seule ou combinée à une autre.</p>
+            </div>
+            <div className="mt-12 grid md:grid-cols-2 gap-5">
+              {data.services.map((s, i) => (
+                <ImageCard
+                  key={s.id}
+                  image={s.image || FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]}
+                  kicker={s.badge}
+                  title={s.title}
+                  description={s.shortDesc}
+                  details={s.details}
+                  onRequest={() => goContact(s.title)}
+                  waHref={wa(`Bonjour ${data.company.name}, je suis intéressé(e) par votre service : « ${s.title} ». Pouvez-vous me donner plus de détails ?`)}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ───────── Méthode (vraie séquence : numérotée) ───────── */}
+        <section id="methode" className="on-dark bg-brand-dark text-white py-20 lg:py-28">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+              <h2 className={h2}>
+                <RedUnderline>De l&apos;analyse à la vente, en quatre étapes.</RedUnderline>
+              </h2>
+              <p className="mt-6 text-lg text-white/70 leading-relaxed max-w-lg">
+                Un bon produit ne suffit pas : il faut une infrastructure digitale solide et des vendeurs qui savent conclure. C&apos;est la mission de {data.company.name}.
+              </p>
+              <Image
+                src="/images/section-methode.jpg"
+                alt="Courbe en hausse dessinée sur une feuille posée sur un bureau"
+                width={1200}
+                height={674}
+                sizes="(min-width: 1024px) 540px, 100vw"
+                className="mt-10 w-full h-auto"
+              />
+            </div>
+            <ol>
+              {STEPS.map((step, i) => (
+                <li key={step.t} className="flex gap-5 py-6 border-t border-white/20 last:border-b">
+                  <span className="display flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-primary text-lg font-semibold">
+                    {i + 1}
+                  </span>
                   <div>
                     <h3 className="display text-2xl font-medium">{step.t}</h3>
                     <p className="mt-2 text-white/70 leading-relaxed">{step.d}</p>
@@ -283,64 +289,148 @@ export default function ShowcaseClient({ initialData }: { initialData: PublicDat
           </div>
         </section>
 
+        {/* ───────── Formations ───────── */}
+        <section id="formations" className="bg-white py-20 lg:py-28">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+              <h2 className={h2}>
+                <RedUnderline>Apprenez à vendre et à vous montrer en ligne.</RedUnderline>
+              </h2>
+              <p className="mt-6 text-lg text-muted leading-relaxed">
+                Des formations courtes, pratiques et tournées vers les résultats, pour les équipes comme pour les entrepreneurs.
+              </p>
+              <Image
+                src="/images/section-formation.jpg"
+                alt="Session de formation : un formateur au tableau devant un groupe de participants"
+                width={1200}
+                height={674}
+                sizes="(min-width: 1024px) 540px, 100vw"
+                className="mt-10 w-full h-auto"
+              />
+            </div>
+            <div className="bg-brand-dark text-white p-7 sm:p-10">
+              <h3 className="display text-3xl font-medium">Au programme</h3>
+              <p className="mt-2 text-white/70">Chaque module part de votre réalité commerciale.</p>
+              <ul className="mt-6 divide-y divide-white/15 border-y border-white/15">
+                {PROGRAMME.map((item) => (
+                  <li key={item} className="py-3.5">{item}</li>
+                ))}
+              </ul>
+              <button
+                onClick={() => goContact(data.services.find((s) => /formation/i.test(s.title) && /digital/i.test(s.title))?.title)}
+                className="mt-8 inline-flex items-center gap-2 px-7 py-3.5 font-semibold text-white bg-brand-primary hover:bg-white hover:text-brand-dark transition-colors"
+              >
+                <Mail className="w-5 h-5" /> Demander une formation
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* ───────── Pour qui ───────── */}
+        <section className="bg-stone2 py-20 lg:py-28" aria-labelledby="pour-qui">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+              <h2 id="pour-qui" className={h2}>
+                <RedUnderline>Pour les entreprises qui veulent vendre plus.</RedUnderline>
+              </h2>
+              <Image
+                src="/images/section-pourqui.jpg"
+                alt="Conseillère au téléphone devant un ordinateur affichant une courbe de croissance"
+                width={1200}
+                height={892}
+                sizes="(min-width: 1024px) 540px, 100vw"
+                className="mt-10 w-full h-auto"
+              />
+            </div>
+            <ul className="space-y-8">
+              {AUDIENCES.map((a) => (
+                <li key={a.t} className="border-t border-brand-dark/25 pt-6">
+                  <h3 className="display text-2xl font-medium">
+                    <RedUnderline>{a.t}</RedUnderline>
+                  </h3>
+                  <p className="mt-3 text-muted leading-relaxed">{a.d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* ───────── Actualités ───────── */}
         {featured && (
-          <section id="actualites" className="max-w-6xl mx-auto px-5 sm:px-8 py-20 lg:py-28">
-            <h2 className="display text-4xl sm:text-5xl font-medium">Actualités et prochaines sessions</h2>
+          <section id="actualites" className="bg-white py-20 lg:py-28">
+            <div className="max-w-6xl mx-auto px-5 sm:px-8">
+              <h2 className={h2}>
+                <RedUnderline>Actualités et prochaines sessions</RedUnderline>
+              </h2>
 
-            <div className="mt-12 grid lg:grid-cols-12 gap-12 lg:gap-16 border-t border-brand-dark pt-10">
-              <article className="lg:col-span-7">
-                <p className="text-sm text-brand-primary font-semibold">{featured.category} · <time dateTime={featured.date}>{formatDate(featured.date)}</time></p>
-                <h3 className="display text-3xl sm:text-4xl font-medium mt-3 leading-snug">{featured.title}</h3>
-                <p className="mt-4 text-muted leading-relaxed max-w-prose">{featured.summary}</p>
-                <a
-                  href={wa(`Bonjour TESSY GLOBAL, je souhaite m'inscrire ou avoir des infos sur : « ${featured.title} »`)}
-                  target="_blank" rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 px-6 py-3 font-semibold text-white bg-brand-primary hover:bg-brand-dark transition-colors"
-                >
-                  Réserver ma place <ArrowRight className="w-4 h-4" />
-                </a>
-              </article>
+              <div className="mt-12 grid lg:grid-cols-12 gap-12 lg:gap-16 border-t border-brand-dark pt-10">
+                <article className="lg:col-span-7">
+                  <p className="text-sm text-brand-primary font-semibold">{featured.category} · <time dateTime={featured.date}>{formatDate(featured.date)}</time></p>
+                  <h3 className="display text-3xl sm:text-4xl font-medium mt-3 leading-snug">{featured.title}</h3>
+                  <p className="mt-4 text-muted leading-relaxed max-w-prose">{featured.summary}</p>
+                  <a
+                    href={wa(`Bonjour ${data.company.name}, je souhaite m'inscrire ou avoir des infos sur : « ${featured.title} »`)}
+                    target="_blank" rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center gap-2 px-6 py-3 font-semibold text-white bg-brand-primary hover:bg-brand-dark transition-colors"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" /> Réserver ma place <ArrowRight className="w-4 h-4" />
+                  </a>
+                </article>
 
-              <div className="lg:col-span-5">
-                {others.map((n) => (
-                  <article key={n.id} className="py-6 border-b border-line first:pt-0">
-                    <p className="text-sm text-muted">{n.category} · <time dateTime={n.date}>{formatDate(n.date)}</time></p>
-                    <h3 className="display text-xl font-medium mt-1.5 leading-snug">{n.title}</h3>
-                    <p className="mt-2 text-sm text-muted leading-relaxed">{n.summary}</p>
-                  </article>
-                ))}
+                <div className="lg:col-span-5">
+                  {others.map((n) => (
+                    <article key={n.id} className="py-6 border-b border-line first:pt-0">
+                      <p className="text-sm text-muted">{n.category} · <time dateTime={n.date}>{formatDate(n.date)}</time></p>
+                      <h3 className="display text-xl font-medium mt-1.5 leading-snug">{n.title}</h3>
+                      <p className="mt-2 text-sm text-muted leading-relaxed">{n.summary}</p>
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
         )}
 
+        {/* ───────── FAQ ───────── */}
+        <section id="faq" className="bg-stone2 py-20 lg:py-28">
+          <div className="max-w-4xl mx-auto px-5 sm:px-8">
+            <h2 className={h2}>
+              <RedUnderline>Vos questions, nos réponses.</RedUnderline>
+            </h2>
+            <div className="mt-12">
+              <Faq items={FAQ} />
+            </div>
+          </div>
+        </section>
+
         {/* ───────── Contact ───────── */}
-        <section id="contact" className="bg-stone2 py-20 lg:py-28">
+        <section id="contact" className="bg-white py-20 lg:py-28">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14">
             <div className="lg:col-span-5">
-              <h2 className="display text-4xl sm:text-5xl font-medium leading-tight">Parlons de votre projet</h2>
-              <p className="mt-5 text-muted leading-relaxed">
-                Digitaliser votre entreprise, former votre équipe ou rejoindre la Closing Academy : écrivez-nous, nous répondons rapidement.
+              <h2 className={h2}>
+                <RedUnderline>Parlons de votre croissance.</RedUnderline>
+              </h2>
+              <p className="mt-6 text-muted leading-relaxed">
+                Réponse rapide sur WhatsApp, ou par e-mail pour un échange plus détaillé. Digitaliser votre entreprise, former votre équipe ou rejoindre la Closing Academy : écrivez-nous.
               </p>
               <dl className="mt-10 border-t border-brand-dark">
                 <div className="py-5 border-b border-line">
-                  <dt className="text-sm text-muted">WhatsApp</dt>
+                  <dt className="text-sm text-muted flex items-center gap-1.5"><WhatsAppIcon className="w-3.5 h-3.5" /> WhatsApp</dt>
                   <dd><a href={wa()} target="_blank" rel="noopener noreferrer" className="display text-2xl font-medium hover:text-brand-primary">+237 {data.company.phoneDisplay}</a></dd>
                 </div>
                 <div className="py-5 border-b border-line">
-                  <dt className="text-sm text-muted flex items-center gap-1.5"><Mail className="w-3.5 h-3.5" /> Email</dt>
+                  <dt className="text-sm text-muted flex items-center gap-1.5"><Mail className="w-3.5 h-3.5" /> E-mail</dt>
                   <dd><a href={`mailto:${data.company.email}`} className="font-semibold hover:text-brand-primary break-all">{data.company.email}</a></dd>
                 </div>
                 <div className="py-5 border-b border-line">
-                  <dt className="text-sm text-muted flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Cabinet</dt>
+                  <dt className="text-sm text-muted flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Adresse</dt>
                   <dd className="font-semibold">{data.company.address}</dd>
                 </div>
               </dl>
             </div>
 
             <div className="lg:col-span-7">
-              <form onSubmit={submit} className="bg-white border border-line p-7 sm:p-10 space-y-7" noValidate={false}>
+              <form onSubmit={submit} className="relative bg-stone2 p-7 sm:p-10 space-y-7">
                 <div>
                   <h3 className="display text-2xl font-medium">Demande de renseignements ou de devis</h3>
                   <p className="text-sm text-muted mt-1">Les champs marqués d&apos;une étoile sont obligatoires.</p>
@@ -359,7 +449,7 @@ export default function ShowcaseClient({ initialData }: { initialData: PublicDat
                   <div>
                     <label htmlFor="f-name" className="block text-sm font-semibold">Nom ou entreprise *</label>
                     <input id="f-name" className="field" type="text" required autoComplete="name" maxLength={120}
-                      value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Mbarga Jean Marie " />
+                      value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Mbarga Jean Marie" />
                   </div>
                   <div>
                     <label htmlFor="f-phone" className="block text-sm font-semibold">Téléphone ou WhatsApp *</label>
@@ -394,15 +484,15 @@ export default function ShowcaseClient({ initialData }: { initialData: PublicDat
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <button type="submit" disabled={sending} className="flex-1 px-6 py-3.5 font-semibold text-white bg-brand-primary hover:bg-brand-dark transition-colors disabled:opacity-60">
-                    {sending ? "Envoi en cours…" : "Envoyer ma demande"}
+                  <button type="submit" disabled={sending} className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 font-semibold text-white bg-brand-primary hover:bg-brand-dark transition-colors disabled:opacity-60">
+                    <Mail className="w-4 h-4" /> {sending ? "Envoi en cours…" : "Envoyer ma demande"}
                   </button>
                   <a
-                    href={wa(`Bonjour TESSY GLOBAL, je suis ${form.name || "un prospect"}. Service : ${form.service}. ${form.message}`)}
+                    href={wa(`Bonjour ${data.company.name}, je suis ${form.name || "un prospect"}. Service : ${form.service}. ${form.message}`)}
                     target="_blank" rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 font-semibold border border-wa text-wa hover:bg-wa hover:text-white transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" /> Envoyer via WhatsApp
+                    <WhatsAppIcon className="w-4 h-4" /> Envoyer via WhatsApp
                   </a>
                 </div>
               </form>
@@ -411,40 +501,23 @@ export default function ShowcaseClient({ initialData }: { initialData: PublicDat
         </section>
       </main>
 
-      {/* ───────── Pied de page ───────── */}
-      <footer className="bg-brand-dark text-white/70 pt-16 pb-10">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
-            <div className="md:col-span-5">
-              <p className="display text-2xl text-white">{data.company.name}</p>
-              <p className="mt-3 text-sm leading-relaxed max-w-sm">
-                {data.company.tagline.replace(/•/g, "·")}. Votre partenaire de croissance commerciale et digitale au Cameroun et à l&apos;international.
-              </p>
-            </div>
-            <nav aria-label="Pied de page" className="md:col-span-3">
-              <p className="text-white font-semibold text-sm mb-4">Navigation</p>
-              <ul className="space-y-2.5 text-sm">
-                {NAV.map((n) => <li key={n.href}><a href={n.href} className="hover:text-white">{n.label}</a></li>)}
-              </ul>
-            </nav>
-            <div className="md:col-span-4 text-sm space-y-2.5">
-              <p className="text-white font-semibold mb-4">Coordonnées</p>
-              <p>{data.company.address}</p>
-              <p>+237 {data.company.phoneDisplay}</p>
-              <p className="break-all">{data.company.email}</p>
-            </div>
-          </div>
-          <p className="pt-8 text-xs text-white/50">
-            © {new Date().getFullYear()} {data.company.name} ({data.company.subtitle}). Tous droits réservés.
-          </p>
-        </div>
-      </footer>
+      <Footer
+        name={data.company.name}
+        subtitle={data.company.subtitle}
+        tagline={data.company.tagline}
+        address={data.company.address}
+        phoneDisplay={data.company.phoneDisplay}
+        email={data.company.email}
+        waHref={wa()}
+        nav={NAV}
+        services={data.services.map((s) => s.title)}
+      />
 
       <a
         href={wa()} target="_blank" rel="noopener noreferrer" aria-label="Discuter sur WhatsApp"
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-wa hover:bg-brand-dark text-white font-semibold px-4 py-3.5 rounded-full shadow-lg transition-colors"
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-wa hover:bg-brand-dark text-white font-semibold px-4 py-3.5 rounded-full shadow-lg transition-colors"
       >
-        <MessageCircle className="w-6 h-6" />
+        <WhatsAppIcon className="w-6 h-6" />
         <span className="hidden sm:inline text-sm">WhatsApp</span>
       </a>
     </div>

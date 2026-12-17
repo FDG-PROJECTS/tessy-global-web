@@ -4,6 +4,14 @@ Site web vitrine professionnel haute performance conçu pour **TESSY GLOBAL (Clo
 
 ---
 
+## 0. Bibliothèques utilisées
+
+`tailwindcss` (mise en page), `lucide-react` (icônes des liens), `framer-motion` (en-tête, menu burger, compteurs, FAQ, apparition de la bannière) et `recharts` (graphiques animés). Le logo WhatsApp est un SVG intégré dans `src/components/site/ui.tsx`, car lucide ne fournit pas les logos de marques.
+
+Les images des cartes sont dans `public/images/`. Pour changer l'image d'un service, modifiez son champ `image` dans `data/site-config.json` (ou remplacez le fichier du même nom).
+
+---
+
 ## 1. Lancement en Local (sur votre ordinateur)
 
 1. Ouvrez un terminal dans le dossier `tessy-global-web`.

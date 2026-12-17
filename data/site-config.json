@@ -46,6 +46,7 @@
       "shortDesc": "Modernisez vos processus internes, votre présence digitale et vos tunnels d'acquisition pour accélérer votre croissance.",
       "details": "Audit complet de maturité numérique, mise en place d'outils collaboratifs, automatisation marketing et transformation digitale de bout en bout.",
       "icon": "TrendingUp",
+      "image": "/images/svc-digitalisation.jpg",
       "badge": "Transformation"
     },
     {
@@ -54,6 +55,7 @@
       "shortDesc": "Transformez vos équipes commerciales en closers d'élite maîtrisant la psychologie de vente et la négociation haute valeur.",
       "details": "Programmes intensifs pratiques : qualification de prospects, traitement des objections, scripts de closing et suivi des KPI commerciaux.",
       "icon": "Award",
+      "image": "/images/svc-closers.jpg",
       "badge": "Closing Academy"
     },
     {
@@ -62,6 +64,7 @@
       "shortDesc": "Recrutez des commerciaux qualifiés, formés et immédiatement opérationnels pour booster votre chiffre d'affaires.",
       "details": "Sélection rigoureuse parmi nos meilleurs profils certifiés par la Closing Academy et intégration rapide dans votre force de vente.",
       "icon": "Users",
+      "image": "/images/svc-placement.jpg",
       "badge": "Recrutement Pro"
     },
     {
@@ -70,6 +73,7 @@
       "shortDesc": "Conception de plateformes e-commerce performantes orientées conversion et gestion opérationnelle continue.",
       "details": "Architecture UX/UI optimisée mobile, intégration des moyens de paiement locaux et internationaux, optimisation du taux de panier et suivi analytique.",
       "icon": "ShoppingBag",
+      "image": "/images/svc-boutique.jpg",
       "badge": "E-Commerce"
     },
     {
@@ -78,6 +82,7 @@
       "shortDesc": "Maîtrisez les leviers numériques modernes : création de contenus, produits digitaux, Intelligence Artificielle et monétisation.",
       "details": "Ateliers pratiques sur la création de contenus viraux, conception de produits digitaux rentables, maîtrise des outils IA pour entreprise/business et monétisation TikTok, Facebook, YouTube.",
       "icon": "GraduationCap",
+      "image": "/images/svc-formations.jpg",
       "badge": "Académie Digitale"
     },
     {
@@ -86,6 +91,7 @@
       "shortDesc": "Équipements, logiciels métiers et infrastructures technologiques adaptés aux exigences des entreprises modernes.",
       "details": "Conseil, fourniture, installation et maintenance de solutions logicielles et matérielles fiables pour garantir la continuité de vos opérations.",
       "icon": "Monitor",
+      "image": "/images/svc-solutions.jpg",
       "badge": "IT & Solutions"
     }
   ],

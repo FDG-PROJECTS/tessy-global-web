@@ -26,6 +26,31 @@ body {
 
 .display { font-family: var(--font-display), Georgia, serif; font-optical-sizing: auto; letter-spacing: -0.015em; }
 
+h1, h2, h3 { text-wrap: balance; }
+
+/* ── Soulignement rouge animé ──────────────────────────────────────────
+   .ul-red   : se trace de gauche à droite quand le titre entre à l'écran
+               (data-in="true" posé par le composant <RedUnderline>).
+   .ul-hover : se trace au survol / focus (liens). */
+.ul-red,
+.ul-hover {
+  background-image: linear-gradient(var(--color-primary), var(--color-primary));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 3px;
+  padding-bottom: 0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ul-red[data-in="true"] { background-size: 100% 3px; }
+.ul-hover { background-size: 0% 2px; padding-bottom: 0.2em; transition-duration: 0.45s; }
+.ul-hover:hover,
+.ul-hover:focus-visible,
+.group:hover .ul-hover { background-size: 100% 2px; }
+/* Sur fond sombre, le trait reste rouge vif */
+.on-dark .ul-red, .on-dark .ul-hover { background-image: linear-gradient(var(--color-accent), var(--color-accent)); }
+
 /* Champs de formulaire : simple ligne, plus légers qu'une boîte */
 .field {
   width: 100%;
@@ -44,11 +69,8 @@ details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .chev { transform: rotate(45deg); }
 
-/* Unique moment animé : la flèche du logo se trace à l'ouverture */
-@media (prefers-reduced-motion: no-preference) {
-  .arrow-path { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.5s 0.25s cubic-bezier(.2,.7,.2,1) forwards; }
-  .arrow-head { opacity: 0; animation: reveal 0.4s 1.55s forwards; }
-  .arc { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.8s cubic-bezier(.3,.6,.2,1) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ul-red { background-size: 100% 3px; transition: none; }
+  .ul-hover { transition: none; }
 }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes reveal { to { opacity: 1; } }

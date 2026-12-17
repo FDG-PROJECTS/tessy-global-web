@@ -33,6 +33,8 @@ export interface ServiceItem {
   shortDesc: string;
   details: string;
   icon: string;
+  /** Chemin d'une image dans /public (ex. /images/svc-closers.jpg). Optionnel. */
+  image?: string;
   badge: string;
 }
 
