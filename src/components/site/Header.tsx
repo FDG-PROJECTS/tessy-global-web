@@ -53,6 +53,11 @@ export default function Header({
     };
   }, [open]);
 
+  const closeMenu = () => {
+    document.body.style.overflow = "";
+    setOpen(false);
+  };
+
   // Le menu mobile est sombre : l'en-tête reste clair tant qu'il est ouvert.
   const solid = scrolled && !open;
   const lightText = !solid;
@@ -135,7 +140,7 @@ export default function Header({
                     exit={{ opacity: 0, transition: { duration: 0.15 } }}
                     className="border-b border-white/15"
                   >
-                    <a href={n.href} onClick={() => setOpen(false)} className="display block py-4 text-3xl sm:text-4xl">
+                    <a href={n.href} onClick={closeMenu} className="display block py-4 text-3xl sm:text-4xl">
                       <span className="ul-hover">{n.label}</span>
                     </a>
                   </motion.li>
@@ -157,7 +162,7 @@ export default function Header({
                 </a>
                 <a
                   href="#contact"
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                   className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 font-semibold text-white bg-brand-primary"
                 >
                   <Mail className="w-5 h-5" /> Demander un devis
